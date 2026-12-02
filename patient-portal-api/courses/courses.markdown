@@ -45,7 +45,7 @@ A course can be sold for "Any site", at named sites, or both. Each has its own p
 - A course bought for "Any site" can be used at any site.
 - A course bought at a named site can be used only at that site. The site is in `Site` of the patient course.
 
-`Sites` of a course lists every price of the course: the "Any site" price first, if there is one, then one row for each site that has its own price. See [CourseSiteData](../objects-and-data-types/coursesitedata).
+`Sites` of a course lists every price of the course. The "Any site" price is first, if there is one. Then there is one row for each site that has its own price. See [CourseSiteData](../objects-and-data-types/coursesitedata).
 
 [GetCourses](../courses/getcourses), [GetCourse](../courses/getcourse) and [Purchase](../courses/purchase) have the optional `site` parameter. It is the key of a site, as returned in `Sites`.
 
@@ -54,21 +54,21 @@ A course can be sold for "Any site", at named sites, or both. Each has its own p
 
 ## Credit allowances
 
-A course gives credits by rules. The API shows each rule as a credit allowance. There are six types of credit allowance. See [CreditAllowanceType](../objects-and-data-types/creditallowancetype).
+A course gives credits by rules. The API shows the rules as credit allowances. There are six types of credit allowance. See [CreditAllowanceType](../objects-and-data-types/creditallowancetype).
 
 - A catalogue course shows what the course gives ([CreditAllowanceData](../objects-and-data-types/creditallowancedata)). It has no balances.
-- A patient course shows what the patient has used and what is left ([CourseAllowanceData](../objects-and-data-types/courseallowancedata)).
+- A patient course shows what the patient used and what is left ([CourseAllowanceData](../objects-and-data-types/courseallowancedata)). It can have more allowances than the catalogue course. See [GetPatientCourse](../courses/getpatientcourse).
 
 ## Booking under a course
 
 A patient can book an appointment under a patient course. To do this, send the key of the patient course in the `patient-course` parameter of the appointment methods.
 
 - The course decides the payer and the prices. The `payer-type` parameter is not used.
-- The patient course must belong to the logged in patient.
+- The patient course must belong to the patient of the booking. This is the patient in the `patient` parameter, or the logged in patient if `patient` is not sent.
 - The patient course must be active, and the appointment must be inside the dates of the course.
 - A patient course cannot be used together with a referral or a recall.
-- If the patient course was bought at a site, [GetProposedAppointments](../appointments/getproposedappointments) and [GetProposedTimeSlots](../appointments/getproposedtimeslots) return only appointments at that site. [BookProposedTimeSlot](../appointments/bookproposedtimeslot) books only at that site.
+- If the patient course was bought at a site, [GetProposedAppointments](../appointments/getproposedappointments) and [GetProposedTimeSlots](../appointments/getproposedtimeslots) return only appointments at that site. [BookProposedAppointment](../appointments/bookproposedappointment) and [BookProposedTimeSlot](../appointments/bookproposedtimeslot) book only at that site.
 - [GetAppointmentTypes](../appointments/getappointmenttypes), [GetServiceTypes](../appointments/getservicetypes), [GetServices](../appointments/getservices), [GetSites](../appointments/getsites) and [GetClinicians](../appointments/getclinicians) do not limit their results to the site of the patient course.
 - The `patient-course` parameter is not available in the anonymous methods.
 
-The methods that accept `patient-course` are [GetAppointmentTypes](../appointments/getappointmenttypes), [GetServiceTypes](../appointments/getservicetypes), [GetServices](../appointments/getservices), [GetSites](../appointments/getsites), [GetClinicians](../appointments/getclinicians), [GetProposedAppointments](../appointments/getproposedappointments), [GetProposedTimeSlots](../appointments/getproposedtimeslots), [BookProposedAppointment](../appointments/bookproposedappointment) and [BookProposedTimeSlot](../appointments/bookproposedtimeslot).
+The methods that accept `patient-course` are [GetAppointmentTypes](../appointments/getappointmenttypes), [GetServiceTypes](../appointments/getservicetypes), [GetServices](../appointments/getservices), [GetSites](../appointments/getsites), [GetClinicians](../appointments/getclinicians), [GetProposedAppointments](../appointments/getproposedappointments), [GetProposedTimeSlots](../appointments/getproposedtimeslots), [BookProposedAppointment](../appointments/bookproposedappointment) and [BookProposedTimeSlot](../appointments/bookproposedtimeslot). The `createReservation` and `confirmReservation` methods of the JavaScript library also send `patient-course`.

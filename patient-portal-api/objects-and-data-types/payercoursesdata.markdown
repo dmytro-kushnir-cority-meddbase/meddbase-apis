@@ -14,7 +14,7 @@ The courses that can be bought with one payer type.
 | Parameter | Type   | Description                                                 |
 |:----------|:-------|:------------------------------------------------------------|
 | PayerType | [PayerType](../objects-and-data-types/payertype) | The payer type. Use its `Key` in the `payer-type` parameter of [GetCourse](../courses/getcourse) and [Purchase](../courses/purchase). |
-| Services | [CourseOverviewData](../objects-and-data-types/courseoverviewdata)[] | The courses that can be bought with this payer type. The prices are the prices for this payer type. |
+| Services | [CourseOverviewData](../objects-and-data-types/courseoverviewdata)[] | The courses that can be bought with this payer type. The prices are what the patient pays with this payer type. See [GetCourses](../courses/getcourses). |
 | Sites | [SiteData](../objects-and-data-types/sitedata)[] | The sites that have their own price for at least one of the courses, sorted by name. Use the `Key` of a site in the `site` parameter of [GetCourses](../courses/getcourses) to see the prices at that site. The list does not depend on the `site` parameter. It is empty if the courses are sold only for "Any site". `Locations` of the sites is not sent. |
 
 ## JSON Example

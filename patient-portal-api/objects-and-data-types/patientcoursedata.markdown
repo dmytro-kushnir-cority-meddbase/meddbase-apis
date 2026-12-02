@@ -23,7 +23,7 @@ A course that a patient has bought, with the credit balances. It has all the pro
 | Status | [PatientCourseState](../objects-and-data-types/patientcoursestate) | The status of the patient course. |
 | Site | [SiteData](../objects-and-data-types/sitedata) (optional) | The site where the patient course was bought. Booking under the patient course is limited to this site. It is not present if the course was bought for "Any site". `Locations` of the site is not sent. |
 | CanBookOnline | bool | True if at least one service of the course can be booked online. It is always false if `Status` is not `Active`. |
-| Expiration | [PeriodData](../objects-and-data-types/perioddata) | How long the course is valid after its start date. All the values are 0 if the course does not expire. |
+| Expiration | [PeriodData](../objects-and-data-types/perioddata) | The length of the patient course, from `FirstIncludedDay` to `LastIncludedDay` inclusive. It is calculated from the dates of the patient course, so it can be different from `Expiration` of the course. |
 | CreditAllowances | [CourseAllowanceData](../objects-and-data-types/courseallowancedata)[] | The credits of the course, with the balances of the patient. |
 
 ## JSON Example
@@ -64,9 +64,7 @@ A course that a patient has bought, with the credit balances. It has all the pro
                 "FirstIncludedDay": "2026-07-01",
                 "LastIncludedDay": "2027-06-30"
             },
-            "Bookable": {
-                "From": "2026-09-30"
-            },
+            "Bookable": {},
             "Balance": {
                 "TotalOffered": 6,
                 "Used": 2,

@@ -18,12 +18,12 @@ A course as the chamber sells it, with its credit allowances. It has all the pro
 | Name | string | Name of the course. |
 | CurrencyCode | string | Three-letter currency code (e.g. "GBP", "EUR", "USD", etc.) |
 | CurrencySymbol | string | Symbol for the currency. |
-| NetPrice | decimal | Net price of the course. When `site` is present in the request, `NetPrice`, `Tax` and `GrossPrice` are the price at that site. Otherwise they are the "Any site" price, or the lowest site price if the course has no "Any site" price. |
+| NetPrice | decimal | Net price of the course. `NetPrice`, `Tax` and `GrossPrice` are what the patient pays (see [GetCourses](../courses/getcourses)). When `site` is present in the request, they are the site's own price, or the "Any site" price if the site has no price of its own. Otherwise they are the "Any site" price, or the lowest site price if the course has no "Any site" price. |
 | Tax | decimal | Tax on the course. |
 | GrossPrice | decimal | Gross price of the course. |
 | PublicNotes | string | Notes about the course for the patient. |
-| Expiration | [PeriodData](../objects-and-data-types/perioddata) | How long a patient course is valid after its start date. All the values are 0 if the course does not expire. |
-| Sites | [CourseSiteData](../objects-and-data-types/coursesitedata)[] | Every price of the course: the "Any site" price first, if there is one, then one row for each site that has its own price. The list does not depend on the `site` parameter. |
+| Expiration | [PeriodData](../objects-and-data-types/perioddata) | How long a patient course is valid after its start date. |
+| Sites | [CourseSiteData](../objects-and-data-types/coursesitedata)[] | Every price of the course: the "Any site" price first, if there is one, then one row for each site that has its own price. The list does not depend on the `site` parameter. A course can be bought only at one of these prices. See [Purchase](../courses/purchase). |
 | Term | [ActivePeriod](../objects-and-data-types/activeperiod) | The first and the last day of the course, if it starts on the `start-date` of the request (default today). |
 | CreditAllowances | [CreditAllowanceData](../objects-and-data-types/creditallowancedata)[] | The credits that the course gives. |
 

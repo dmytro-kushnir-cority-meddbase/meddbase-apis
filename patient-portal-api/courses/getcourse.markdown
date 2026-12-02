@@ -43,16 +43,16 @@ patientportal.courses.getCourse({
 
 This method can be used without login. See [Courses](../courses/courses).
 
-An error is returned if:
+An error is returned in these cases:
 
-- the payer type is not valid for the patient (logged in), or is not a valid sign-up code (not logged in);
-- the key is not the key of a course;
-- the course is not available to buy for the payer type;
-- the site does not exist or is not available;
-- `site` is present, and the course has no price of its own at that site and no "Any site" price;
-- the start date is earlier than today, or the end date of the course cannot be calculated from it.
+- The payer type is not valid for the patient (logged in), or is not a valid sign-up code (not logged in).
+- The key is not the key of a course.
+- The course is not available to buy for the payer type.
+- The site does not exist or is not available.
+- `site` is present, and the course has no price of its own at that site and no "Any site" price.
+- The start date is earlier than today, or the end date of the course cannot be calculated from it.
 
-When `site` is present, the price is the price at that site. This is the site's own price, or the "Any site" price if the site has no price of its own. When `site` is not present, the price is the "Any site" price. If the course has no "Any site" price, it is the lowest price of the sites that sell the course.
+The price is what the patient pays. See [GetCourses](../courses/getcourses). When `site` is present, the price is the price at that site. This is the site's own price, or the "Any site" price if the site has no price of its own. When `site` is not present, the price is the "Any site" price. If the course has no "Any site" price, it is the lowest price of the sites that sell the course.
 
 `Sites` lists every price of the course, whatever the value of `site`. [Purchase](../courses/purchase) accepts only a site that has its own price. To buy at the "Any site" price, leave `site` out of [Purchase](../courses/purchase).
 

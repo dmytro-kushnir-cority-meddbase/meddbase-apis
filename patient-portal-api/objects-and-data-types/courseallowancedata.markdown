@@ -24,13 +24,13 @@ A credit allowance of a patient course, with the balances of the patient. It is 
 | NextPeriod | [NextPeriodData](../objects-and-data-types/nextperioddata) (optional) | The next renewal period that has credits. It is present for the types `Renewal` and `RenewalGroup` when nothing is left in the current period and a later period has credits. |
 | NextAvailableOn | string (optional) | The first day on which a new booking can use the allowance, in the format `yyyy-MM-dd`. It is not present when nothing is left to book. |
 | FullyBooked | bool | True if nothing more can be booked and a future booking uses the allowance. It is true only when `Status` of the patient course is `Active` and `NextAvailableOn` is not present. The active period must also not have ended, and at least one future booking must use the allowance. It is always false for the types `Interval` and `IntervalGroup`. |
-| Services | [CreditServiceData](../objects-and-data-types/creditservicedata)[] | The services that the allowance covers. |
+| Services | [CreditServiceData](../objects-and-data-types/creditservicedata)[] | The services that the allowance covers. For the types `Fixed`, `Renewal` and `Interval` this is one service. For the group types this is every service of the group. |
 
 ## Remarks
 
 Exactly one of `Balance` and `Period` is present.
 
-When the active period of the allowance has ended, the balances do not show the credits that were spent.
+After the active period of the allowance ends, the balances do not show the credits that were spent.
 
 ## JSON Example
 
@@ -38,25 +38,23 @@ When the active period of the allowance has ended, the balances do not show the 
 {
     "Type": "Renewal",
     "RenewalPeriod": {
-        "Years": 1,
-        "Months": 0,
+        "Years": 0,
+        "Months": 3,
         "Days": 0,
-        "MaximumNumberOfPeriods": 1,
+        "MaximumNumberOfPeriods": 4,
         "PerPatientStartDate": true
     },
     "ActivePeriod": {
         "FirstIncludedDay": "2026-07-01",
         "LastIncludedDay": "2027-06-30"
     },
-    "Bookable": {
-        "From": "2026-09-30"
-    },
+    "Bookable": {},
     "Period": {
         "TotalOffered": 1,
         "Used": 0,
         "Booked": 0,
         "Remaining": 1,
-        "RenewsOn": "2027-07-01"
+        "RenewsOn": "2026-10-01"
     },
     "NextAvailableOn": "2026-09-30",
     "FullyBooked": false,

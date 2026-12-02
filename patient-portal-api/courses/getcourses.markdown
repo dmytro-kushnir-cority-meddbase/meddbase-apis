@@ -50,6 +50,8 @@ When the client is not logged in:
 - The result has one group. `Key` and `Name` of its [PayerType](../objects-and-data-types/payertype) are both the sign-up code. If the sign-up code has no courses, the result is empty.
 - The prices do not depend on the patient, so the sex and the age of the patient are not used.
 
+The prices are what the patient pays. If the payer type is the patient (`PA`), this is the full price of the course. For any other payer type, this is the part of the price that the patient pays (the excess). The prices in `Sites` follow the same rule.
+
 A course is in the result if it can be bought online for "Any site" or at one or more sites.
 
 When `site` is present:
