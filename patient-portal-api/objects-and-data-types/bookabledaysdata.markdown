@@ -1,7 +1,7 @@
 ---
 layout: page
 title: BookableDaysData
-nav_order: 108
+nav_order: 91
 parent: Objects and data types
 ---
 

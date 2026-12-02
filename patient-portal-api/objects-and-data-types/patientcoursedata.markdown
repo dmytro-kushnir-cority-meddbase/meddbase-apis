@@ -1,7 +1,7 @@
 ---
 layout: page
 title: PatientCourseData
-nav_order: 100
+nav_order: 103
 parent: Objects and data types
 ---
 

@@ -1,7 +1,7 @@
 ---
 layout: page
 title: PurchaseResultData
-nav_order: 106
+nav_order: 109
 parent: Objects and data types
 ---
 
@@ -44,3 +44,5 @@ The result of a course purchase.
     }
 }
 ```
+
+The example shows only some properties of `Invoice`. See [InvoiceData](../objects-and-data-types/invoicedata).

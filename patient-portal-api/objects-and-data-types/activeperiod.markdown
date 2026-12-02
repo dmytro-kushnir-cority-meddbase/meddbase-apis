@@ -7,7 +7,7 @@ parent: Objects and data types
 
 # ActivePeriod
 
-The days in which a credit allowance can be used.
+A range of days. It is the days in which a credit allowance can be used, or the term of a course in [CourseData](../objects-and-data-types/coursedata).
 
 ## Properties
 

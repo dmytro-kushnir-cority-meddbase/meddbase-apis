@@ -1,7 +1,7 @@
 ---
 layout: page
 title: CourseAllowanceData
-nav_order: 91
+nav_order: 92
 parent: Objects and data types
 ---
 

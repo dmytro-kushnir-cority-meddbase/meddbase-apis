@@ -1,7 +1,7 @@
 ---
 layout: page
 title: CourseServiceTypeData
-nav_order: 95
+nav_order: 96
 parent: Objects and data types
 ---
 

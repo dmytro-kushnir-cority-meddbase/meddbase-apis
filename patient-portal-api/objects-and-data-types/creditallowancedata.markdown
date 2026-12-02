@@ -1,7 +1,7 @@
 ---
 layout: page
 title: CreditAllowanceData
-nav_order: 96
+nav_order: 98
 parent: Objects and data types
 ---
 
@@ -28,7 +28,8 @@ A credit allowance of a course that is not bought yet. It shows what the course 
     "Type": "FixedGroup",
     "PoolCredits": 10,
     "ActivePeriod": {
-        "FirstIncludedDay": "2026-07-01"
+        "FirstIncludedDay": "2026-07-01",
+        "LastIncludedDay": "2027-06-30"
     },
     "Bookable": {},
     "Services": [

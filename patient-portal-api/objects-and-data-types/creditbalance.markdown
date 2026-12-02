@@ -1,7 +1,7 @@
 ---
 layout: page
 title: CreditBalance
-nav_order: 98
+nav_order: 100
 parent: Objects and data types
 ---
 

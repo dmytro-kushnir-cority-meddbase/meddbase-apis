@@ -47,7 +47,7 @@ A course can be sold for "Any site", at named sites, or both. Each has its own p
 
 `Sites` of a course lists every price of the course. The "Any site" price is first, if there is one. Then there is one row for each site that has its own price. See [CourseSiteData](../objects-and-data-types/coursesitedata).
 
-[GetCourses](../courses/getcourses), [GetCourse](../courses/getcourse) and [Purchase](../courses/purchase) have the optional `site` parameter. It is the key of a site, as returned in `Sites`.
+[GetCourses](../courses/getcourses), [GetCourse](../courses/getcourse) and [Purchase](../courses/purchase) have the optional `site` parameter. It is the key of a site, as returned in `Sites` of [PayerCoursesData](../objects-and-data-types/payercoursesdata) or in `Site` of [CourseSiteData](../objects-and-data-types/coursesitedata).
 
 - To buy at the price of a named site, send its key in the `site` parameter of [Purchase](../courses/purchase).
 - To buy at the "Any site" price, leave `site` out.

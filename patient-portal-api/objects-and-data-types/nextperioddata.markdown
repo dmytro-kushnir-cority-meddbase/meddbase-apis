@@ -1,7 +1,7 @@
 ---
 layout: page
 title: NextPeriodData
-nav_order: 110
+nav_order: 102
 parent: Objects and data types
 ---
 
