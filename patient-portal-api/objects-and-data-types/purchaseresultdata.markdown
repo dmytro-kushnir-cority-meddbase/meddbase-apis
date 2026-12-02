@@ -14,7 +14,7 @@ The result of a course purchase.
 | Parameter | Type   | Description                                                 |
 |:----------|:-------|:------------------------------------------------------------|
 | Course | [PatientCourseOverviewData](../objects-and-data-types/patientcourseoverviewdata) | The new patient course. |
-| Invoice | [InvoiceData](../objects-and-data-types/invoicedata) (optional) | The invoice for the purchase. It is not present if no invoice was raised. |
+| Invoice | [InvoiceData](../objects-and-data-types/invoicedata) (optional) | The invoice for the purchase. It is present only when the invoice is on the account of the patient. It is not present if no invoice was raised, or if the invoice was raised to the account of another payer. |
 
 ## JSON Example
 

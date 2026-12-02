@@ -18,6 +18,7 @@ A credit allowance of a course that is not bought yet. It shows what the course 
 | RenewalPeriod | [RenewalPeriod](../objects-and-data-types/renewalperiod) (optional) | How the credits renew. It is present for the types `Renewal` and `RenewalGroup`. |
 | MinimumInterval | [PeriodData](../objects-and-data-types/perioddata) (optional) | The minimum time between two uses. It is present for the types `Interval` and `IntervalGroup`. |
 | ActivePeriod | [ActivePeriod](../objects-and-data-types/activeperiod) | The days in which the allowance can be used. |
+| Bookable | [BookableDaysData](../objects-and-data-types/bookabledaysdata) (optional) | The days of `Term` of the course in which the allowance can be booked. It is not present if the allowance cannot be used in `Term`. |
 | Services | [CreditServiceData](../objects-and-data-types/creditservicedata)[] | The services that the allowance covers. |
 
 ## JSON Example
@@ -29,6 +30,7 @@ A credit allowance of a course that is not bought yet. It shows what the course 
     "ActivePeriod": {
         "FirstIncludedDay": "2026-07-01"
     },
+    "Bookable": {},
     "Services": [
         {
             "ServiceKey": 501,

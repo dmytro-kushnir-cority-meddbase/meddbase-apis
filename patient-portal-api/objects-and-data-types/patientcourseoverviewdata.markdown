@@ -21,6 +21,7 @@ A course that a patient has bought, without the credit balances.
 | FirstIncludedDay | string | The first day of the patient course, in the format `yyyy-MM-dd`. |
 | LastIncludedDay | string | The last day of the patient course, in the format `yyyy-MM-dd`. |
 | Status | [PatientCourseState](../objects-and-data-types/patientcoursestate) | The status of the patient course. |
+| Site | [SiteData](../objects-and-data-types/sitedata) (optional) | The site where the patient course was bought. Booking under the patient course is limited to this site. It is not present if the course was bought for "Any site". `Locations` of the site is not sent. |
 
 ## JSON Example
 
@@ -33,6 +34,19 @@ A course that a patient has bought, without the credit balances.
     "PublicNotes": "Annual health programme.",
     "FirstIncludedDay": "2026-07-01",
     "LastIncludedDay": "2027-06-30",
-    "Status": "Active"
+    "Status": "Active",
+    "Site": {
+        "Key": 7,
+        "Name": "Leeds",
+        "Address": {
+            "Address1": "1 Park Row",
+            "Address2": "",
+            "Address3": "",
+            "City": "Leeds",
+            "County": "",
+            "PostCode": "LS1 5AB",
+            "Country": "United Kingdom"
+        }
+    }
 }
 ```

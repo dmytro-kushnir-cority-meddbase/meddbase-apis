@@ -21,6 +21,7 @@ A course that a patient has bought, with the credit balances. It has all the pro
 | FirstIncludedDay | string | The first day of the patient course, in the format `yyyy-MM-dd`. |
 | LastIncludedDay | string | The last day of the patient course, in the format `yyyy-MM-dd`. |
 | Status | [PatientCourseState](../objects-and-data-types/patientcoursestate) | The status of the patient course. |
+| Site | [SiteData](../objects-and-data-types/sitedata) (optional) | The site where the patient course was bought. Booking under the patient course is limited to this site. It is not present if the course was bought for "Any site". `Locations` of the site is not sent. |
 | CanBookOnline | bool | True if at least one service of the course can be booked online. It is always false if `Status` is not `Active`. |
 | Expiration | [PeriodData](../objects-and-data-types/perioddata) | How long the course is valid after its start date. All the values are 0 if the course does not expire. |
 | CreditAllowances | [CourseAllowanceData](../objects-and-data-types/courseallowancedata)[] | The credits of the course, with the balances of the patient. |
@@ -37,6 +38,19 @@ A course that a patient has bought, with the credit balances. It has all the pro
     "FirstIncludedDay": "2026-07-01",
     "LastIncludedDay": "2027-06-30",
     "Status": "Active",
+    "Site": {
+        "Key": 7,
+        "Name": "Leeds",
+        "Address": {
+            "Address1": "1 Park Row",
+            "Address2": "",
+            "Address3": "",
+            "City": "Leeds",
+            "County": "",
+            "PostCode": "LS1 5AB",
+            "Country": "United Kingdom"
+        }
+    },
     "CanBookOnline": true,
     "Expiration": {
         "Years": 1,
@@ -50,6 +64,9 @@ A course that a patient has bought, with the credit balances. It has all the pro
                 "FirstIncludedDay": "2026-07-01",
                 "LastIncludedDay": "2027-06-30"
             },
+            "Bookable": {
+                "From": "2026-09-30"
+            },
             "Balance": {
                 "TotalOffered": 6,
                 "Used": 2,
@@ -57,6 +74,7 @@ A course that a patient has bought, with the credit balances. It has all the pro
                 "Remaining": 3
             },
             "NextAvailableOn": "2026-09-30",
+            "FullyBooked": false,
             "Services": [
                 {
                     "ServiceKey": 501,

@@ -43,4 +43,6 @@ If a rule gives credits for each service separately, the result has one allowanc
 
 Each allowance has either `Balance` (the credits do not renew) or `Period` (the credits renew), but not both.
 
+`Site` is present if the patient course was bought at a site. Booking under the patient course is then limited to that site. See [Courses](../courses/courses).
+
 `CanBookOnline` is true if at least one service of the course can be booked online. It is always false if `Status` is not `Active`. When `CanBookOnline` is true, `AppointmentType` of a service is the appointment type to use to book the service. To book, send the key of the patient course in the `patient-course` parameter of the appointment methods. See [Courses](../courses/courses).

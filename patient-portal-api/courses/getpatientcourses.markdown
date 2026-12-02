@@ -39,6 +39,8 @@ The result contains the active patient courses first. Inside each group the newe
 
 The result does not contain balances. Use [GetPatientCourse](../courses/getpatientcourse) to get them.
 
+`Site` is present if the patient course was bought at a site. Booking under the patient course is then limited to that site.
+
 If the value of `status` is not a valid status, an error is returned.
 
 Use `Key` of a patient course in the `patient-course` parameter of [GetPatientCourse](../courses/getpatientcourse) and of the appointment methods. `CourseKey` is the key of the course that was bought. It can be used in the `course` parameter of [GetCourse](../courses/getcourse).

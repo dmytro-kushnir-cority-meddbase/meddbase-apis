@@ -33,9 +33,24 @@ Courses are for patients. A manager (a referral portal user) cannot use the meth
 
 ## Keys and dates
 
-- Keys are opaque strings. Send a key back to the server exactly as you received it.
+- The keys of courses and patient courses are opaque strings. Send such a key back to the server exactly as you received it.
+- The keys of sites and services are integers.
 - A date without a time is a string in the format `yyyy-MM-dd`.
 - If an optional field has no value, the server does not send it.
+
+## Sites
+
+A course can be sold for "Any site", at named sites, or both. Each has its own price.
+
+- A course bought for "Any site" can be used at any site.
+- A course bought at a named site can be used only at that site. The site is in `Site` of the patient course.
+
+`Sites` of a course lists every price of the course: the "Any site" price first, if there is one, then one row for each site that has its own price. See [CourseSiteData](../objects-and-data-types/coursesitedata).
+
+[GetCourses](../courses/getcourses), [GetCourse](../courses/getcourse) and [Purchase](../courses/purchase) have the optional `site` parameter. It is the key of a site, as returned in `Sites`.
+
+- To buy at the price of a named site, send its key in the `site` parameter of [Purchase](../courses/purchase).
+- To buy at the "Any site" price, leave `site` out.
 
 ## Credit allowances
 
@@ -52,6 +67,8 @@ A patient can book an appointment under a patient course. To do this, send the k
 - The patient course must belong to the logged in patient.
 - The patient course must be active, and the appointment must be inside the dates of the course.
 - A patient course cannot be used together with a referral or a recall.
+- If the patient course was bought at a site, [GetProposedAppointments](../appointments/getproposedappointments) and [GetProposedTimeSlots](../appointments/getproposedtimeslots) return only appointments at that site. [BookProposedTimeSlot](../appointments/bookproposedtimeslot) books only at that site.
+- [GetAppointmentTypes](../appointments/getappointmenttypes), [GetServiceTypes](../appointments/getservicetypes), [GetServices](../appointments/getservices), [GetSites](../appointments/getsites) and [GetClinicians](../appointments/getclinicians) do not limit their results to the site of the patient course.
 - The `patient-course` parameter is not available in the anonymous methods.
 
 The methods that accept `patient-course` are [GetAppointmentTypes](../appointments/getappointmenttypes), [GetServiceTypes](../appointments/getservicetypes), [GetServices](../appointments/getservices), [GetSites](../appointments/getsites), [GetClinicians](../appointments/getclinicians), [GetProposedAppointments](../appointments/getproposedappointments), [GetProposedTimeSlots](../appointments/getproposedtimeslots), [BookProposedAppointment](../appointments/bookproposedappointment) and [BookProposedTimeSlot](../appointments/bookproposedtimeslot).
